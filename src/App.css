@@ -48,6 +48,72 @@
   letter-spacing: 1px;
 }
 
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 14px;
+}
+
+.voice-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--green);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voice-button:focus-visible {
+  outline: 3px solid #c45136;
+  outline-offset: 3px;
+}
+
+.voice-button:hover {
+  background: #e3ebe4;
+}
+
+.voice-button.is-listening {
+  border-color: var(--green);
+  color: #fff;
+  background: var(--green);
+}
+
+.microphone-indicator {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.is-listening .microphone-indicator {
+  background: #f8a08a;
+  box-shadow: 0 0 0 3px rgb(248 160 138 / 22%);
+  animation: microphone-pulse 1.2s ease-in-out infinite;
+}
+
+.voice-message {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+@keyframes microphone-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgb(248 160 138 / 10%);
+  }
+}
+
 .recipe-step {
   display: flex;
   flex: 1;
@@ -163,7 +229,17 @@
   }
 
   .cooking-header {
+    flex-wrap: wrap;
     padding-bottom: 16px;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .voice-message {
+    text-align: left;
   }
 
   .cooking-header h1 {
@@ -216,7 +292,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .step-progress span,
-  .step-actions button {
+  .step-actions button,
+  .is-listening .microphone-indicator {
     transition: none;
+    animation: none;
   }
 }
