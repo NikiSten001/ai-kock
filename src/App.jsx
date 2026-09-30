@@ -34,31 +34,35 @@ function restartRecipe() {
 }
 
   return (
-    <div>
-      <h1>👩‍🍳 Min AI-kock</h1>
+    <main className="cooking-mode">
+      <header className="cooking-header">
+        <h1>Sous/Simmer</h1>
+        <span className="mode-label">MATLÄGE</span>
+      </header>
 
-      <h2>Pasta Carbonara</h2>
+      <section className="recipe-step" aria-live="polite">
+        <p className="recipe-name">Pasta Carbonara</p>
+        <p className="step-count">
+          Steg {currentStep + 1} av {steps.length}
+        </p>
+        <div className="step-progress" aria-hidden="true">
+          <span style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }} />
+        </div>
+        <p className="step-instruction">{steps[currentStep]}</p>
+      </section>
 
-      <p>
-        Steg {currentStep + 1} av {steps.length}
-      </p>
-
-      <p>{steps[currentStep]}</p>
-
-      <div>
-  <button onClick={previousStep}>
-    ← Tillbaka
-  </button>
-
-  <button onClick={nextStep}>
-    Jag är klar →
-  </button>
-
-  <button onClick={restartRecipe}>
-    Börja om
-  </button>
-</div>
-    </div>
+      <nav className="step-actions" aria-label="Stegnavigering">
+        <button className="back-button" onClick={previousStep}>
+          <span aria-hidden="true">←</span> Tillbaka
+        </button>
+        <button className="next-button" onClick={nextStep}>
+          Jag är klar <span aria-hidden="true">→</span>
+        </button>
+        <button className="restart-button" onClick={restartRecipe}>
+          Börja om
+        </button>
+      </nav>
+    </main>
   )
 }
 
