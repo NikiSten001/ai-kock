@@ -1,16 +1,29 @@
-# React + Vite
+# AI Cooking Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A voice-controlled cooking assistant built to make cooking completely hands-free.
 
-Currently, two official plugins are available:
+## The idea
+Following a recipe while cooking often means touching your phone with messy hands. This prototype explores how voice interaction can solve that everyday problem.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Spoken step-by-step recipe instructions
+- Voice commands to move forward, go back or repeat instructions
+- Swedish voice interaction
+- Visual microphone status indicator
 
-## React Compiler
+## Tech stack
+- React
+- Vite
+- Web Speech API
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Open the local URL displayed in the terminal. For voice interaction, use a compatible browser such as Chrome and allow microphone access.
+
+## About the project
+Built in one day using AI-assisted development as a personal experiment in turning an idea into a functional prototype without a software engineering background.
